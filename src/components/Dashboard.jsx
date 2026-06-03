@@ -61,7 +61,7 @@ const Dashboard = ({ transactions = [], products = [] }) => {
   const displayOrders = totalOrders > 0 ? totalOrders : "0";
 
   const stats = [
-    { title: "Today's Sales", value: displaySales, icon: <DollarSign size={20} />, trend: "+14%", color: "bg-blue-500" },
+    { title: "Today's Sales", value: displaySales, icon: <DollarSign size={20} />, trend: "+14%", color: "bg-blue-500/100" },
     { title: "Total Orders", value: displayOrders, icon: <ShoppingBag size={20} />, trend: "+5%", color: "bg-purple-500" },
     { title: "Low Stock Items", value: lowStockCount, icon: <AlertTriangle size={20} />, trend: "-4", color: "bg-rose-500", negative: true },
   ];
@@ -71,8 +71,8 @@ const Dashboard = ({ transactions = [], products = [] }) => {
       
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Live Dashboard</h1>
-          <p className="text-slate-500 text-sm mt-1">Real-time metrics tracking your active POS session.</p>
+          <h1 className="text-2xl font-bold text-white">Live Dashboard</h1>
+          <p className="text-slate-400 text-sm mt-1">Real-time metrics tracking your active POS session.</p>
         </div>
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
           <div className="flex items-center gap-2 mr-2">
@@ -85,7 +85,7 @@ const Dashboard = ({ transactions = [], products = [] }) => {
           <select 
             value={timeFilter}
             onChange={(e) => setTimeFilter(e.target.value)}
-            className="bg-white border border-slate-200 text-sm font-medium text-slate-700 py-2 px-3 rounded-lg outline-none focus:ring-2 focus:ring-primary-500 shadow-sm"
+            className="bg-surface border border-surface-hover text-sm font-medium text-slate-200 py-2 px-3 rounded-lg outline-none focus:ring-2 focus:ring-primary-500 shadow-sm"
           >
             <option>Today</option>
             <option>This Week</option>
@@ -103,7 +103,7 @@ const Dashboard = ({ transactions = [], products = [] }) => {
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {stats.map((stat, idx) => !hiddenCards.includes(idx) && (
-          <div key={idx} className="bg-white rounded-2xl p-4 md:p-5 shadow-sm border border-slate-100 hover:shadow-md transition-shadow relative">
+          <div key={idx} className="bg-surface rounded-2xl p-4 md:p-5 shadow-sm border border-surface-hover hover:shadow-md transition-shadow relative">
             <div className="flex items-center justify-between mb-4">
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-white ${stat.color} bg-opacity-90`}>
                 {stat.icon}
@@ -118,7 +118,7 @@ const Dashboard = ({ transactions = [], products = [] }) => {
                 {/* Card Operations Menu Toggle */}
                 <button 
                   onClick={() => setActiveCardMenu(activeCardMenu === idx ? null : idx)}
-                  className="p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-md transition-colors"
+                  className="p-1 text-slate-400 hover:text-slate-300 hover:bg-surface-hover rounded-md transition-colors"
                 >
                   <MoreHorizontal size={16} />
                 </button>
@@ -127,11 +127,11 @@ const Dashboard = ({ transactions = [], products = [] }) => {
             
             {/* Card Operations Dropdown */}
             {activeCardMenu === idx && (
-              <div className="absolute right-4 top-12 w-36 bg-white rounded-xl shadow-lg border border-slate-100 py-2 z-10 animate-fade-in">
-                <button onClick={() => { alert("Edit Card Config"); setActiveCardMenu(null); }} className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+              <div className="absolute right-4 top-12 w-36 bg-surface rounded-xl shadow-lg border border-surface-hover py-2 z-10 animate-fade-in">
+                <button onClick={() => { alert("Edit Card Config"); setActiveCardMenu(null); }} className="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-surface-hover flex items-center gap-2">
                   <Edit2 size={14} /> Edit
                 </button>
-                <button onClick={() => { setHiddenCards([...hiddenCards, idx]); setActiveCardMenu(null); }} className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 flex items-center gap-2">
+                <button onClick={() => { setHiddenCards([...hiddenCards, idx]); setActiveCardMenu(null); }} className="w-full text-left px-4 py-2 text-sm text-slate-200 hover:bg-surface-hover flex items-center gap-2">
                   <EyeOff size={14} /> Hide
                 </button>
                 <button onClick={() => { setHiddenCards([...hiddenCards, idx]); setActiveCardMenu(null); }} className="w-full text-left px-4 py-2 text-sm text-rose-600 hover:bg-rose-50 flex items-center gap-2">
@@ -141,8 +141,8 @@ const Dashboard = ({ transactions = [], products = [] }) => {
             )}
 
             <div>
-              <p className="text-slate-500 text-sm font-medium mb-1">{stat.title}</p>
-              <h3 className="text-2xl font-bold text-slate-900">{stat.value}</h3>
+              <p className="text-slate-400 text-sm font-medium mb-1">{stat.title}</p>
+              <h3 className="text-2xl font-bold text-white">{stat.value}</h3>
             </div>
           </div>
         ))}
@@ -150,17 +150,17 @@ const Dashboard = ({ transactions = [], products = [] }) => {
 
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Recent Transactions */}
-        <div className="lg:col-span-2 bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+        <div className="lg:col-span-2 bg-surface rounded-2xl p-5 shadow-sm border border-surface-hover">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-bold text-slate-900">Live Transactions</h2>
-            <button onClick={() => alert("Navigating to full Reports...")} className="text-sm text-primary-600 font-semibold hover:text-primary-700 flex items-center">
+            <h2 className="text-lg font-bold text-white">Live Transactions</h2>
+            <button onClick={() => alert("Navigating to full Reports...")} className="text-sm text-primary-500 font-semibold hover:text-primary-300 flex items-center">
               View All <ArrowUpRight size={16} />
             </button>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="text-xs font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-100">
+                <tr className="text-xs font-semibold text-slate-400 uppercase tracking-wider border-b border-surface-hover">
                   <th className="pb-3 pl-2">Invoice</th>
                   <th className="pb-3">Customer</th>
                   <th className="pb-3">Amount</th>
@@ -169,10 +169,10 @@ const Dashboard = ({ transactions = [], products = [] }) => {
               </thead>
               <tbody className="text-sm">
                 {filteredTransactions.length > 0 ? filteredTransactions.slice(0, 5).map((row, i) => (
-                  <tr key={i} className="border-b border-slate-50 hover:bg-slate-50 transition-colors animate-fade-in">
-                    <td className="py-3 pl-2 font-medium text-slate-700">{row.invoiceNo}</td>
-                    <td className="py-3 text-slate-600">{row.customerName || row.customerPhone}</td>
-                    <td className="py-3 font-semibold text-slate-900">${row.total.toFixed(2)}</td>
+                  <tr key={i} className="border-b border-slate-50 hover:bg-surface-hover transition-colors animate-fade-in">
+                    <td className="py-3 pl-2 font-medium text-slate-200">{row.invoiceNo}</td>
+                    <td className="py-3 text-slate-300">{row.customerName || row.customerPhone}</td>
+                    <td className="py-3 font-semibold text-white">${row.total.toFixed(2)}</td>
                     <td className="py-3">
                       <span className={`px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-600`}>
                         Completed
@@ -193,22 +193,22 @@ const Dashboard = ({ transactions = [], products = [] }) => {
 
         <div className="flex flex-col gap-6">
           {/* Top Selling Products */}
-          <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-            <h2 className="text-lg font-bold text-slate-900 mb-6">High Sale Products</h2>
+          <div className="bg-surface rounded-2xl p-5 shadow-sm border border-surface-hover">
+            <h2 className="text-lg font-bold text-white mb-6">High Sale Products</h2>
             <div className="space-y-4">
               {topProducts.length > 0 ? topProducts.map((prod, idx) => (
                 <div key={idx} className="flex items-center justify-between animate-fade-in">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center font-bold text-sm">
+                    <div className="w-10 h-10 rounded-lg bg-primary-500/10 text-primary-500 flex items-center justify-center font-bold text-sm">
                       #{idx + 1}
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-sm line-clamp-1">{prod.name}</p>
-                      <p className="text-xs text-slate-500">{prod.qty} Units Sold</p>
+                      <p className="font-semibold text-white text-sm line-clamp-1">{prod.name}</p>
+                      <p className="text-xs text-slate-400">{prod.qty} Units Sold</p>
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-bold text-slate-900 text-sm">${prod.revenue.toFixed(2)}</p>
+                    <p className="font-bold text-white text-sm">${prod.revenue.toFixed(2)}</p>
                   </div>
                 </div>
               )) : (
@@ -220,24 +220,24 @@ const Dashboard = ({ transactions = [], products = [] }) => {
           </div>
 
           {/* Low Stock Alerts */}
-          <div className="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
-            <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+          <div className="bg-surface rounded-2xl p-5 shadow-sm border border-surface-hover">
+            <h2 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
               <AlertTriangle size={18} className="text-rose-500" /> Low Stock Alerts
             </h2>
             <div className="space-y-4">
               {lowStockItems.length > 0 ? lowStockItems.slice(0, 5).map((prod, idx) => (
                 <div key={idx} className="flex items-center justify-between animate-fade-in">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-lg">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center text-lg shrink-0">
                       {prod.img}
                     </div>
-                    <div>
-                      <p className="font-semibold text-slate-900 text-sm line-clamp-1">{prod.name}</p>
-                      <p className="text-xs text-slate-500">{prod.category}</p>
+                    <div className="min-w-0">
+                      <p className="font-semibold text-white text-sm truncate">{prod.name}</p>
+                      <p className="text-xs text-slate-400">{prod.category}</p>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <span className="px-2.5 py-1 bg-rose-50 text-rose-700 font-bold text-xs rounded-md border border-rose-200">
+                  <div className="text-right shrink-0 ml-2">
+                    <span className="whitespace-nowrap px-2.5 py-1 bg-rose-500/10 text-rose-400 font-bold text-xs rounded-md border border-rose-500/20">
                       {prod.stock} Left
                     </span>
                   </div>

@@ -11,8 +11,12 @@
   },
   "dependencies": {
     "clsx": "^2.1.1",
+    "firebase": "^12.14.0",
+    "html5-qrcode": "^2.3.8",
     "lucide-react": "^1.17.0",
+    "qrcode.react": "^4.2.0",
     "react": "^19.2.6",
+    "react-barcode": "^1.6.1",
     "react-dom": "^19.2.6",
     "tailwind-merge": "^3.6.0"
   },

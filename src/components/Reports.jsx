@@ -67,14 +67,14 @@ const Reports = ({ transactions = [], products = [] }) => {
     <div className="p-4 md:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Detailed Reports</h1>
-          <p className="text-slate-500 text-sm mt-1">Comprehensive view of your business performance.</p>
+          <h1 className="text-2xl font-bold text-white">Detailed Reports</h1>
+          <p className="text-slate-400 text-sm mt-1">Comprehensive view of your business performance.</p>
         </div>
         <div className="flex items-center gap-3">
           <select 
             value={timeFilter}
             onChange={(e) => setTimeFilter(e.target.value)}
-            className="bg-white border border-slate-200 text-sm font-medium text-slate-700 py-2.5 px-4 rounded-xl outline-none focus:ring-2 focus:ring-primary-500 shadow-sm"
+            className="bg-surface border border-surface-hover text-sm font-medium text-slate-200 py-2.5 px-4 rounded-xl outline-none focus:ring-2 focus:ring-primary-500 shadow-sm"
           >
             <option>Today</option>
             <option>This Week</option>
@@ -89,22 +89,22 @@ const Reports = ({ transactions = [], products = [] }) => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-center gap-4">
-          <div className="w-14 h-14 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center">
+        <div className="bg-surface rounded-2xl p-6 shadow-sm border border-surface-hover flex items-center gap-4">
+          <div className="w-14 h-14 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center">
             <DollarSign size={24} />
           </div>
           <div>
-            <p className="text-sm font-medium text-slate-500">Gross Revenue ({timeFilter})</p>
-            <h3 className="text-3xl font-bold text-slate-900">${totalSales.toFixed(2)}</h3>
+            <p className="text-sm font-medium text-slate-400">Gross Revenue ({timeFilter})</p>
+            <h3 className="text-3xl font-bold text-white">${totalSales.toFixed(2)}</h3>
           </div>
         </div>
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-center gap-4">
+        <div className="bg-surface rounded-2xl p-6 shadow-sm border border-surface-hover flex items-center gap-4">
           <div className="w-14 h-14 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center">
             <ShoppingBag size={24} />
           </div>
           <div>
-            <p className="text-sm font-medium text-slate-500">Total Transactions ({timeFilter})</p>
-            <h3 className="text-3xl font-bold text-slate-900">{totalOrders}</h3>
+            <p className="text-sm font-medium text-slate-400">Total Transactions ({timeFilter})</p>
+            <h3 className="text-3xl font-bold text-white">{totalOrders}</h3>
           </div>
         </div>
       </div>
@@ -112,14 +112,14 @@ const Reports = ({ transactions = [], products = [] }) => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* High Sale Products Section */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col max-h-[500px]">
-          <div className="p-5 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
-            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <ShoppingBag size={18} className="text-primary-600" /> High Sale Products
+        <div className="bg-surface rounded-2xl shadow-sm border border-surface-hover overflow-hidden flex flex-col max-h-[500px]">
+          <div className="p-5 border-b border-surface-hover flex items-center justify-between sticky top-0 bg-surface z-10">
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <ShoppingBag size={18} className="text-primary-500" /> High Sale Products
             </h2>
             <button 
               onClick={downloadProductReport} 
-              className="text-slate-400 hover:text-primary-600 hover:bg-primary-50 p-1.5 rounded-lg transition-colors" 
+              className="text-slate-400 hover:text-primary-500 hover:bg-primary-500/10 p-1.5 rounded-lg transition-colors" 
               title="Download Product Report"
             >
               <Download size={18} />
@@ -130,12 +130,12 @@ const Reports = ({ transactions = [], products = [] }) => {
               {topProducts.length > 0 ? topProducts.map((prod, idx) => (
                 <div key={idx} className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center font-bold text-sm shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-primary-500/10 text-primary-500 flex items-center justify-center font-bold text-sm shrink-0">
                       #{idx + 1}
                     </div>
                     <div>
-                      <p className="font-semibold text-slate-900 text-sm line-clamp-1">{prod.name}</p>
-                      <p className="text-xs text-slate-500">{prod.qty} Units Sold</p>
+                      <p className="font-semibold text-white text-sm line-clamp-1">{prod.name}</p>
+                      <p className="text-xs text-slate-400">{prod.qty} Units Sold</p>
                     </div>
                   </div>
                   <div className="text-right shrink-0 ml-2">
@@ -152,16 +152,16 @@ const Reports = ({ transactions = [], products = [] }) => {
         </div>
 
         {/* Complete Transaction Log */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden lg:col-span-2">
-          <div className="p-5 border-b border-slate-100 flex items-center justify-between">
-            <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <FileText size={18} className="text-primary-600" /> Complete Transaction Log
+        <div className="bg-surface rounded-2xl shadow-sm border border-surface-hover overflow-hidden lg:col-span-2">
+          <div className="p-5 border-b border-surface-hover flex items-center justify-between">
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <FileText size={18} className="text-primary-500" /> Complete Transaction Log
             </h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 text-xs font-semibold text-slate-500 uppercase tracking-wider border-b border-slate-200">
+              <tr className="bg-surface-hover text-xs font-semibold text-slate-400 uppercase tracking-wider border-b border-surface-hover">
                 <th className="py-4 px-6">Invoice No.</th>
                 <th className="py-4 px-6">Date & Time</th>
                 <th className="py-4 px-6">Customer</th>
@@ -171,16 +171,16 @@ const Reports = ({ transactions = [], products = [] }) => {
             </thead>
             <tbody className="text-sm divide-y divide-slate-100">
               {transactions.length > 0 ? transactions.map((row, i) => (
-                <tr key={i} className="hover:bg-slate-50 transition-colors">
-                  <td className="py-4 px-6 font-medium text-slate-900">{row.invoiceNo}</td>
-                  <td className="py-4 px-6 text-slate-500">{row.date}</td>
-                  <td className="py-4 px-6 text-slate-700">{row.customerName || row.customerPhone}</td>
+                <tr key={i} className="hover:bg-surface-hover transition-colors">
+                  <td className="py-4 px-6 font-medium text-white">{row.invoiceNo}</td>
+                  <td className="py-4 px-6 text-slate-400">{row.date}</td>
+                  <td className="py-4 px-6 text-slate-200">{row.customerName || row.customerPhone}</td>
                   <td className="py-4 px-6">
-                    <span className="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md text-xs font-bold">
+                    <span className="px-2.5 py-1 bg-zinc-800 text-slate-200 rounded-md text-xs font-bold">
                       {row.activePayment}
                     </span>
                   </td>
-                  <td className="py-4 px-6 text-right font-bold text-slate-900">${row.total.toFixed(2)}</td>
+                  <td className="py-4 px-6 text-right font-bold text-white">${row.total.toFixed(2)}</td>
                 </tr>
               )) : (
                 <tr>
