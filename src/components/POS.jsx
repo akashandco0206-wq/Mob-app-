@@ -401,8 +401,15 @@ const POS = ({ onCheckout, products = [] }) => {
               <button onClick={closeBill} className="text-slate-300 hover:text-white transition-colors"><X size={20}/></button>
             </div>
             
-            <div className="p-6 flex-1 overflow-y-auto">
-              <div className="text-center mb-6 border-b border-dashed border-slate-300 pb-6">
+            <div className="p-6 flex-1 overflow-y-auto relative">
+              {/* Watermark */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.04] z-0 select-none overflow-hidden">
+                <h1 className="text-8xl font-black text-white -rotate-45 whitespace-nowrap tracking-tighter">
+                  AS SUPERMARKET
+                </h1>
+              </div>
+
+              <div className="relative z-10 text-center mb-6 border-b border-dashed border-slate-300 pb-6">
                 <h2 className="text-2xl font-bold text-white">AS Supermarket</h2>
                 <p className="text-sm text-slate-400">123 Market Street, NY 10001</p>
                 <div className="mt-4 text-left text-sm text-slate-300 space-y-1">
@@ -413,7 +420,7 @@ const POS = ({ onCheckout, products = [] }) => {
                 </div>
               </div>
 
-              <div className="space-y-3 mb-6">
+              <div className="relative z-10 space-y-3 mb-6">
                 {billData.items.map((item, idx) => (
                   <div key={idx} className="flex justify-between text-sm">
                     <span className="text-slate-200 flex-1 pr-2">{item.name} <span className="text-slate-400">x{item.qty}</span></span>
@@ -422,7 +429,7 @@ const POS = ({ onCheckout, products = [] }) => {
                 ))}
               </div>
 
-              <div className="border-t border-dashed border-slate-300 pt-4 space-y-2 text-sm text-slate-300">
+              <div className="relative z-10 border-t border-dashed border-slate-300 pt-4 space-y-2 text-sm text-slate-300">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
                   <span>${billData.subtotal.toFixed(2)}</span>
